@@ -1,4 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
+import RingCarousel from "./RingCarousel.jsx";
+
+// Add the company's real details here. The enquiry form uses them automatically.
+// WhatsApp: digits only with country code, e.g. "2348012345678".
+const CONTACT = { email: "", whatsapp: "" };
+
+const NAV = [["Home", "#top"], ["About", "#about"], ["Capabilities", "#capabilities"], ["Contact", "#contact"]];
 
 const CAPABILITIES = [
   {
@@ -93,32 +100,50 @@ const CAPABILITIES = [
   }
 ];
 
-const SECTORS = ["Industrial Estates", "Oil & Gas Support", "EPC Engineering", "Marine Logistics", "Agro-Processing", "Manufacturing", "Warehousing", "Power & Water"];
+const SECTORS = [["Industrial Estates", "industrial-estates"], ["Oil & Gas Support", "oil-gas"], ["EPC Engineering", "engineering"], ["Marine Logistics", "marine"], ["Agro-Processing", "agriculture"], ["Manufacturing", "manufacturing"], ["Warehousing", "logistics"], ["Power & Water", "power-water"]];
 
 export default function App() {
   const [form, setForm] = useState({ name: "", email: "", topic: "Industrial Partnership", message: "" });
-  const [sent, setSent] = useState(false);
-  const [activeCard, setActiveCard] = useState(0);
+  const [notice, setNotice] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [selected, setSelected] = useState(() => {
     const id = new URLSearchParams(window.location.search).get("capability");
     return CAPABILITIES.find((item) => item.id === id) || null;
   });
-  const carouselRef = useRef(null);
+  useEffect(() => {
+    // Only react to page changes. Clicking #about etc. also fires popstate and must not jump to the top.
+    let search = window.location.search;
+    const onPopState = () => {
+      if (window.location.search === search) return;
+      search = window.location.search;
+      const id = new URLSearchParams(search).get("capability");
+      setSelected(CAPABILITIES.find((item) => item.id === id) || null);
+      window.scrollTo(0, 0);
+    };
+    const onHashChange = () => { search = window.location.search; };
+    window.addEventListener("popstate", onPopState);
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, []);
+
+  // Links such as /#contact arrive before React has drawn the section, so scroll once it exists.
+  useEffect(() => {
+    if (!selected && window.location.hash) document.querySelector(window.location.hash)?.scrollIntoView();
+  }, []);
 
   useEffect(() => {
-    const onPopState = () => {
-      const id = new URLSearchParams(window.location.search).get("capability");
-      setSelected(CAPABILITIES.find((item) => item.id === id) || null);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, []);
+    document.title = selected
+      ? `${selected.title} — Pacific Industrial Complex Limited`
+      : "Pacific Industrial Complex Limited — Integrated Industrial Infrastructure";
+  }, [selected]);
 
   const openCapability = (item) => {
     setSelected(item);
-    window.history.pushState({}, "", `?capability=${item.id}`);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.history.pushState({}, "", `${window.location.pathname}?capability=${item.id}`);
+    window.scrollTo(0, 0);
   };
 
   const goHome = () => {
@@ -151,9 +176,24 @@ export default function App() {
     track.children[next]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   };
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault();
-    setSent(true);
+    const subject = `${form.topic} enquiry from ${form.name}`;
+    const body = `${form.message}\n\nName: ${form.name}\nEmail: ${form.email}`;
+    if (CONTACT.whatsapp) {
+      window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`${subject}\n\n${body}`)}`, "_blank", "noopener");
+      setNotice("WhatsApp has been opened with your message. Press send there to deliver it.");
+    } else if (CONTACT.email) {
+      window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setNotice("Your email app has been opened with your message. Press send there to deliver it.");
+    } else {
+      try {
+        await navigator.clipboard.writeText(`${subject}\n\n${body}`);
+        setNotice("Online sending is not yet available, so your message has not been sent. It has been copied for you to paste to your company contact.");
+      } catch {
+        setNotice("Online sending is not yet available, so your message has not been sent.");
+      }
+    }
   };
 
   if (selected) {
@@ -211,8 +251,9 @@ export default function App() {
           <div className="hero-bg-photo" />
           <header className="hero-nav">
             <a href="#top" className="brand"><span className="brand-mark">PI</span><span>Pacific Industrial Complex</span></a>
-            <nav className="nav-links"><a href="#top">Home</a><a href="#about">About</a><a href="#capabilities">Capabilities</a><a href="#contact">Contact</a></nav>
-            <a href="#contact" className="pill-btn pill-gold">Partner With Us</a>
+            <nav id="site-menu" className={`nav-links${menuOpen ? " is-open" : ""}`}>{NAV.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
+            <a href="#contact" className="pill-btn pill-gold nav-cta">Partner With Us</a>
+            <button type="button" className="menu-btn" aria-label="Menu" aria-controls="site-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? "✕" : "☰"}</button>
           </header>
           <div id="top" className="hero-content">
             <span className="hero-eyebrow">PACIFIC INDUSTRIAL COMPLEX LIMITED</span>
@@ -220,40 +261,26 @@ export default function App() {
             <p>Integrated industrial infrastructure, engineering, energy, marine logistics, agro-allied processing and supporting business services across Nigeria.</p>
             <div className="hero-ctas"><a href="#capabilities" className="pill-btn pill-ghost">Explore Scope</a><a href="#contact" className="pill-btn pill-gold">Get Started <span className="arrow-circle">↗</span></a></div>
           </div>
-          <div className="carousel-heading"><span>Our areas of capability</span><div className="carousel-controls"><button aria-label="Previous capability" onClick={() => moveCarousel(-1)}>←</button><button aria-label="Next capability" onClick={() => moveCarousel(1)}>→</button></div></div>
-          <div className="carousel-track" ref={carouselRef} onScroll={handleCarouselScroll} aria-label="Industrial capabilities image carousel">
-            {CAPABILITIES.map((card, index) => {
-              const distance = index - activeCard;
-              const angle = Math.max(-42, Math.min(42, distance * -13));
-              const scale = Math.max(0.76, 1 - Math.abs(distance) * 0.055);
-              const depth = Math.max(-130, 35 - Math.abs(distance) * 34);
-              return (
-                <button key={card.id} className="c-card c-photo" onClick={() => openCapability(card)} style={{ backgroundImage: `linear-gradient(180deg, rgba(7,17,31,.06), rgba(7,17,31,.88)), url(${card.image})`, transform: `perspective(1100px) rotateY(${angle}deg) scale(${scale}) translateZ(${depth}px)`, zIndex: 20 - Math.abs(distance) }}>
-                  <span className="c-tag">{card.tag}</span><span className="c-title">{card.title}</span><span className="c-explore">Explore capability ↗</span>
-                </button>
-              );
-            })}
-          </div>
-          <div className="carousel-indicator"><span>{String(activeCard + 1).padStart(2, "0")}</span><div><i style={{ width: `${((activeCard + 1) / CAPABILITIES.length) * 100}%` }} /></div><span>{String(CAPABILITIES.length).padStart(2, "0")}</span></div>
+          <RingCarousel items={CAPABILITIES} onOpen={openCapability} />
           <div className="hero-footnote">CAMA 2020 Registered Entity <span className="stars">•</span> Nigeria</div>
         </div>
       </div>
 
-      <div className="logo-strip"><div className="container logo-row">{SECTORS.map((sector) => <span key={sector}>{sector}</span>)}</div></div>
+      <div className="logo-strip"><div className="container logo-row">{SECTORS.map(([label, id]) => <button type="button" key={id} onClick={() => openCapability(CAPABILITIES.find((item) => item.id === id))}>{label}</button>)}</div></div>
 
       <section id="about" className="statement-section">
-        <div className="container"><div className="statement-eyebrow">• About the company</div><h2 className="statement-heading">An integrated industrial partner building <span className="inline-dot dot-navy">◆</span> smarter, <span className="inline-dot dot-gold">●</span> more resilient infrastructure.</h2><p className="statement-intro">Pacific Industrial Complex Limited is structured to operate across industrial development, infrastructure delivery, energy, marine, agriculture, manufacturing and related commercial services.</p></div>
+        <div className="container"><div className="statement-eyebrow">• About the company</div><h2 className="statement-heading">An integrated industrial partner building smarter, more resilient infrastructure.</h2><p className="statement-intro">Pacific Industrial Complex Limited is structured to operate across industrial development, infrastructure delivery, energy, marine, agriculture, manufacturing and related commercial services.</p></div>
       </section>
 
       <section className="facts-section"><div className="container facts-grid">
-        <article className="fact-card fact-dark"><span>Nominal share capital</span><strong>₦100M</strong><p>100,000,000 ordinary shares at ₦1 each.</p></article>
-        <article className="fact-card"><span>Memorandum scope</span><strong>A – AW</strong><p>Business objects spanning industrial, energy, marine, agricultural and commercial activities.</p></article>
-        <article className="fact-card fact-gold"><span>Shareholding structure</span><strong>98% / 2%</strong><p>Share capital allocation as recorded in the company documents.</p></article>
+        <article className="fact-card fact-dark"><span>Areas of capability</span><strong>{CAPABILITIES.length}</strong><p>From industrial estates and engineering to marine logistics and agro-processing.</p></article>
+        <article className="fact-card"><span>Registration</span><strong>CAMA 2020</strong><p>A company registered in Nigeria under the Companies and Allied Matters Act 2020.</p></article>
+        <article className="fact-card fact-gold"><span>Based in</span><strong>Nigeria</strong><p>Open to partnership, project and service enquiries.</p></article>
       </div></section>
 
       <section id="capabilities" className="capabilities-section">
         <div className="container">
-          <div className="section-heading"><div><span className="section-kicker">What we do</span><h2>Capabilities across the industrial value chain</h2><p>Explore the company’s business scope and areas of potential service delivery.</p></div><span className="section-count">10 CAPABILITIES</span></div>
+          <div className="section-heading"><div><span className="section-kicker">What we do</span><h2>Capabilities across the industrial value chain</h2><p>Explore the company’s business scope and areas of potential service delivery.</p></div><span className="section-count">{CAPABILITIES.length} CAPABILITIES</span></div>
           <div className="capability-grid">
             {CAPABILITIES.map((item, index) => <article className="capability-card" key={item.id}>
               <button className="capability-image" onClick={() => openCapability(item)} style={{ backgroundImage: `linear-gradient(180deg, transparent 25%, rgba(7,17,31,.55)), url(${item.image})` }} aria-label={`View ${item.title}`}><span>{String(index + 1).padStart(2, "0")}</span><b>↗</b></button>
@@ -267,7 +294,7 @@ export default function App() {
 
       <section id="contact" className="contact-section"><div className="container"><div className="contact-box">
         <div><div className="statement-eyebrow" style={{ textAlign: "left" }}>• Enquiries</div><h2>Partner With Pacific Industrial Complex Limited</h2><p>Reach out to discuss industrial infrastructure development, EPC engineering, energy support, marine logistics, agro-processing or another business enquiry.</p><div className="contact-details"><span>Pacific Industrial Complex Limited</span><span>Nigeria</span><span>Use the enquiry form to start a conversation.</span></div></div>
-        <form onSubmit={onSubmit}><div className="field"><label>Full Name</label><input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Your name" /></div><div className="field"><label>Email Address</label><input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@company.com" /></div><div className="field"><label>Enquiry Type</label><select value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value })}><option>Industrial Partnership</option><option>EPC & Infrastructure</option><option>Oil, Gas & Energy</option><option>Marine Logistics</option><option>Agro-Allied Processing</option><option>General Enquiry</option></select></div><div className="field"><label>Message</label><textarea rows="4" required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us about your project or enquiry..." /></div><button type="submit" className="pill-btn pill-gold">Send Enquiry ↗</button>{sent && <p className="form-notice">Your enquiry has been prepared in this demo. Live email delivery will be enabled when the contact service is connected.</p>}</form>
+        <form onSubmit={onSubmit}><div className="field"><label>Full Name</label><input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Your name" /></div><div className="field"><label>Email Address</label><input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@company.com" /></div><div className="field"><label>Enquiry Type</label><select value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value })}><option>Industrial Partnership</option><option>EPC & Infrastructure</option><option>Oil, Gas & Energy</option><option>Marine Logistics</option><option>Agro-Allied Processing</option><option>General Enquiry</option></select></div><div className="field"><label>Message</label><textarea rows="4" required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us about your project or enquiry..." /></div><button type="submit" className="pill-btn pill-gold">{CONTACT.whatsapp || CONTACT.email ? "Send Enquiry ↗" : "Copy Enquiry"}</button>{notice && <p className="form-notice" role="status">{notice}</p>}</form>
       </div></div></section>
       <Footer />
     </div>
@@ -280,5 +307,5 @@ function Footer() {
     <div><h4>Explore</h4><a href="/#about">About the company</a><a href="/#capabilities">Our capabilities</a><a href="/#contact">Contact</a></div>
     <div><h4>Business scope</h4><a href="/?capability=industrial-estates">Industrial estates</a><a href="/?capability=oil-gas">Oil & gas support</a><a href="/?capability=engineering">Engineering & EPC</a><a href="/?capability=marine">Marine logistics</a></div>
     <div><h4>More capabilities</h4><a href="/?capability=agriculture">Agriculture & food</a><a href="/?capability=manufacturing">Manufacturing</a><a href="/?capability=logistics">Warehousing & logistics</a><a href="/?capability=power-water">Power & environment</a></div>
-  </div><div className="container footer-bottom"><span>© 2026 Pacific Industrial Complex Limited. All rights reserved.</span><span>Corporate information subject to verification.</span></div></footer>;
+  </div><div className="container footer-bottom"><span>© 2026 Pacific Industrial Complex Limited. All rights reserved.</span><span>Registered in Nigeria.</span></div></footer>;
 }
