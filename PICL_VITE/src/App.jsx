@@ -55,6 +55,23 @@ export default function App() {
     message: ""
   });
   const [sent, setSent] = useState(false);
+  const [activeCard, setActiveCard] = useState(2);
+
+  const handleCarouselScroll = (event) => {
+    const track = event.currentTarget;
+    const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+    Array.from(track.children).forEach((child, index) => {
+      const rect = child.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - center);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+    setActiveCard((current) => current === closestIndex ? current : closestIndex);
+  };
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -117,7 +134,7 @@ export default function App() {
                     ? "c-gold"
                     : "c-photo"
                 }`}
-                style={card.img ? { backgroundImage: `url(${card.img})` } : undefined}
+                style={{ ...(card.img ? { backgroundImage: `url(${card.img})` } : {}), transform: `perspective(1000px) rotateY(${angle}deg) scale(${scale}) translateZ(${depth}px)`, zIndex: 10 - Math.abs(distance) }}
               >
                 <span className="c-tag">{card.tag}</span>
                 {card.metric && <div className="c-metric">{card.metric}</div>}
