@@ -132,7 +132,7 @@ button, input, select, textarea { font-family: inherit; }
 .hero {
   background:
     linear-gradient(100deg, rgba(11, 25, 44, 0.96) 0%, rgba(11, 25, 44, 0.88) 46%, rgba(11, 25, 44, 0.35) 100%),
-    url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+    url("https://images.unsplash.com/photo-1715026323313-bb22cbe42381?auto=format&fit=crop&fm=jpg&q=85&w=2400") center/cover no-repeat;
   color: #fff;
   padding: 5.5rem 0 3.5rem;
 }
