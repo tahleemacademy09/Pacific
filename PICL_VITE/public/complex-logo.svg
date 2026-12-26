@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 393" role="img" aria-label="Pacific Industrial Complex Limited">
+<rect width="1536" height="393" fill="#fff"/>
+<circle cx="196" cy="194" r="183" fill="none" stroke="#0b1c59" stroke-width="9"/>
+<g stroke="#0b1c59" stroke-width="7">
+<path d="M80 258V183l48-36v111z" fill="#9cbd00"/><path d="M143 252V30l66 12v210z" fill="#fff"/><path d="M222 252V97l62 14v141z" fill="#fff"/>
+<path d="M158 47v191M177 50v188M196 54v184M238 117v126M257 122v121" fill="none" stroke-width="8"/>
+<path d="M15 320l179-117 184 117-65 0-119-77-116 77z" fill="#9cbd00"/>
+</g>
+<g fill="#9cbd00"><path d="M177 273h22v22h-22zM207 273h22v22h-22zM177 303h22v22h-22zM207 303h22v22h-22z"/></g>
+<text x="405" y="211" font-family="Arial,Helvetica,sans-serif" font-size="103" font-weight="700" letter-spacing="1" fill="#9cbd00">PACIFIC INDUSTRIAL</text>
+<text x="405" y="290" font-family="Arial,Helvetica,sans-serif" font-size="65" font-weight="700" letter-spacing="19" fill="#0b1c59">COMPLEX LIMITED</text>
+<path d="M405 315H1530" stroke="#0b1c59" stroke-width="7"/>
+</svg>
