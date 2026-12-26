@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 602" role="img" aria-label="Pacific Industrial Parks">
+<rect width="1536" height="602" fill="#fff"/>
+<g transform="translate(65 52)">
+<path d="M150 220V75L300 0v280l-150 92V220L0 310v132l300-1 150 1-150-96V75" fill="#1428d8" stroke="#071b70" stroke-width="7"/>
+<path d="M0 442L300 442 450 442 300 348 150 442" fill="#f58216"/>
+<path d="M218 380h26v26h-26zM255 380h26v26h-26zM218 417h26v26h-26zM255 417h26v26h-26z" fill="#fff"/>
+</g>
+<text x="455" y="350" font-family="Arial,Helvetica,sans-serif" font-size="236" font-weight="800" letter-spacing="2" fill="#07164b">PACIFIC</text>
+<text x="458" y="468" font-family="Arial,Helvetica,sans-serif" font-size="77" font-weight="700" letter-spacing="16" fill="#282828">INDUSTRIAL PARKS</text>
+</svg>
