@@ -1,0 +1,35 @@
+name: Install Pacific subsidiary websites
+on:
+  push:
+    paths:
+      - ".github/tmp/subsidiaries.zip.b64"
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and extract both website archives
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pacific-input /tmp/pacific-complex /tmp/pacific-parks PICL_VITE PIPL_VITE
+          base64 --decode .github/tmp/subsidiaries.zip.b64 > /tmp/pacific-input/subsidiaries.zip
+          unzip -tq /tmp/pacific-input/subsidiaries.zip
+          unzip -q -o /tmp/pacific-input/subsidiaries.zip -d /tmp/pacific-input
+          unzip -tq /tmp/pacific-input/Pacific_Industrial_Complex_Limited_Modern_Website.zip
+          unzip -tq /tmp/pacific-input/Pacific_Industrial_Parks_Ltd_Official_Website.zip
+          unzip -q -o /tmp/pacific-input/Pacific_Industrial_Complex_Limited_Modern_Website.zip -d /tmp/pacific-complex
+          unzip -q -o /tmp/pacific-input/Pacific_Industrial_Parks_Ltd_Official_Website.zip -d /tmp/pacific-parks
+          cp -R /tmp/pacific-complex/pacific-industrial-complex-limited/. PICL_VITE/
+          cp -R /tmp/pacific-parks/pacific-industrial-parks-ltd/. PIPL_VITE/
+      - name: Commit extracted websites
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf .github/tmp
+          rm -f .github/workflows/install-subsidiaries.yml
+          git add -A
+          git commit -m "Install Pacific Industrial Parks and Complex websites"
+          git push
