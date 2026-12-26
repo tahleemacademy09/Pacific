@@ -1,11 +1,11 @@
 :root {
-  --navy: #0b192c;
-  --navy-2: #122640;
-  --navy-3: #1a365d;
+  --navy: #0b1c59;
+  --navy-2: #172b70;
+  --navy-3: #263c78;
   --charcoal: #1e293b;
   --muted: #64748b;
-  --gold: #d49b35;
-  --gold-soft: #f3e5c3;
+  --gold: #9cbd00;
+  --gold-soft: #eef5c8;
   --bg: #ffffff;
   --surface: #f6f8fb;
   --border: #e2e8f0;
@@ -57,6 +57,8 @@ a { color: inherit; text-decoration: none; }
   padding: 22px 34px;
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; color: #fff; font-weight: 800; letter-spacing: -.025em; }
+.brand-logo { display: block; width: 258px; max-width: 30vw; height: auto; padding: 4px 7px; border-radius: 5px; background: #fff; object-fit: contain; }
+.footer-logo { display: block; width: 250px; max-width: 100%; height: auto; margin-bottom: 14px; }
 .brand-mark {
   width: 38px; height: 38px; flex: 0 0 38px; display: inline-grid; place-items: center;
   border-radius: 50%; background: var(--gold); color: var(--navy); font-size: 13px; font-weight: 900;
@@ -258,6 +260,8 @@ section[id] { scroll-margin-top: 16px; }
   .footer-bottom { flex-direction: column; font-size: 9px; }
   .detail-nav { padding: 13px 16px; }
   .detail-nav .brand { font-size: 11px; }
+  .brand-logo { width: 190px; max-width: 42vw; }
+  .footer-logo { width: 210px; }
   .back-link { padding: 8px 10px; font-size: 9px; }
   .detail-hero { min-height: 390px; }
   .detail-hero-inner { width: calc(100% - 36px); }
