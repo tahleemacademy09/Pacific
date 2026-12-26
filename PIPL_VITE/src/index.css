@@ -1,10 +1,10 @@
 :root {
-  --navy: #0B192C;
-  --navy-2: #122640;
+  --navy: #07164B;
+  --navy-2: #1428D8;
   --charcoal: #1E293B;
   --muted: #64748B;
-  --gold: #D49B35;
-  --gold-hover: #BA8526;
+  --gold: #F58216;
+  --gold-hover: #D96B08;
   --bg: #FFFFFF;
   --surface: #F8FAFC;
   --border: #E2E8F0;
@@ -53,6 +53,7 @@ button, input, select, textarea { font-family: inherit; }
   color: var(--navy);
   letter-spacing: -0.02em;
 }
+.brand-logo { display: block; width: 248px; max-width: 30vw; height: auto; object-fit: contain; }
 .brand-mark {
   width: 38px;
   height: 38px;
