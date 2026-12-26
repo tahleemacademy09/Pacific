@@ -85,38 +85,41 @@ a { color: inherit; text-decoration: none; }
 .hero-content p { max-width: 620px; margin: 20px auto 0; color: #c5d0de; font-size: 15px; }
 .hero-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
 
-.carousel-heading { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; width: min(1120px, calc(100% - 56px)); margin: 40px auto 0; color: #d9e1ea; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-.carousel-controls { display: flex; gap: 8px; }
-.carousel-controls button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(255,255,255,.08); color: white; font-size: 18px; transition: .2s; }
-.carousel-controls button:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-.carousel-track {
-  position: relative; z-index: 4; display: flex; align-items: center; gap: 15px;
-  margin-top: 10px; padding: 24px max(24px, calc((100% - 230px) / 2));
-  overflow-x: auto; overflow-y: hidden; scrollbar-width: none; perspective: 1200px;
-  transform-style: preserve-3d; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+/* 3D ring carousel */
+.ring { position: relative; z-index: 4; margin-top: 34px; text-align: center; }
+.ring-label { color: #d9e1ea; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.ring-stage {
+  --card-w: 230px; --card-h: 300px; --radius: 390px;
+  position: relative; height: calc(var(--card-h) + 100px); overflow: hidden;
+  perspective: 1500px; perspective-origin: 50% 38%;
+  touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
 }
-.carousel-track::-webkit-scrollbar { display: none; }
-.c-card {
-  position: relative; isolation: isolate; display: flex; flex: 0 0 230px; flex-direction: column;
-  justify-content: space-between; height: 245px; padding: 19px; border: 1px solid rgba(255,255,255,.22);
-  border-radius: 22px; color: #fff; text-align: left; background-size: cover; background-position: center;
-  box-shadow: 0 22px 48px rgba(0,0,0,.34); scroll-snap-align: center; scroll-snap-stop: always;
-  transform-style: preserve-3d; transition: transform .38s cubic-bezier(.2,.75,.25,1), filter .3s ease;
-  will-change: transform;
-}
-.c-card:hover { filter: brightness(1.12); }
-.c-tag { position: relative; z-index: 1; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #f5d99f; }
-.c-title { position: relative; z-index: 1; max-width: 18ch; font-size: 20px; line-height: 1.17; font-weight: 750; letter-spacing: -.025em; }
-.c-explore { position: relative; z-index: 1; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
-.carousel-indicator { display: flex; align-items: center; justify-content: center; gap: 13px; width: 190px; margin: 4px auto 0; color: #aebdce; font-size: 10px; font-weight: 800; }
-.carousel-indicator > div { width: 130px; height: 2px; overflow: hidden; background: rgba(255,255,255,.2); }
-.carousel-indicator i { display: block; height: 100%; background: var(--gold); transition: width .25s ease; }
+.ring-stage.is-dragging { cursor: grabbing; }
+.ring-spin { position: absolute; top: 40px; left: 50%; width: var(--card-w); height: var(--card-h); margin-left: calc(var(--card-w) / -2); transform-style: preserve-3d; }
+.ring-card { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(var(--turn)) translateZ(var(--radius)); }
+.ring-face { position: absolute; inset: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.26); border-radius: 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ring-face::after { content: ""; position: absolute; inset: 0; background: #050d18; opacity: var(--shade, 0); pointer-events: none; }
+.ring-front { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; width: 100%; padding: 20px; color: #fff; text-align: left; background: #17314e center/cover; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+.ring-front:focus-visible { outline: 3px solid var(--gold); outline-offset: -5px; }
+.ring-tag { margin-bottom: auto; color: #f5d99f; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.ring-title { font-size: 21px; line-height: 1.17; font-weight: 750; letter-spacing: -.025em; }
+.ring-more { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.ring-back { display: grid; place-items: center; transform: rotateY(180deg); background: linear-gradient(150deg, #1a365d, #0b192c); }
+.ring-floor { position: absolute; left: 50%; bottom: 4px; width: min(820px, 92%); height: 52px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(212,155,53,.34), transparent); pointer-events: none; }
+.ring-controls { display: flex; align-items: center; justify-content: center; gap: 18px; color: #d9e1ea; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ring-controls button { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; font-size: 18px; }
+.ring-controls button:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.ring-hint { margin-top: 8px; color: #8fa1b6; font-size: 10px; letter-spacing: .08em; }
 .hero-footnote { margin-top: 21px; text-align: center; color: #aebdce; font-size: 10px; letter-spacing: .06em; }
 .stars { color: var(--gold); }
 
 .logo-strip { padding: 23px 0; border-bottom: 1px solid var(--border); background: #fff; }
-.logo-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px 22px; color: #8492a5; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.logo-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 15px 22px; color: #8492a5; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+
+.logo-row button { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.logo-row button:hover { color: var(--gold); }
+section[id] { scroll-margin-top: 16px; }
+.menu-btn { display: none; }
 
 .statement-section { padding: 88px 0 65px; text-align: center; }
 .statement-eyebrow, .section-kicker { display: block; margin-bottom: 14px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
@@ -213,7 +216,11 @@ a { color: inherit; text-decoration: none; }
 .detail-cta p { margin-top: 7px; color: var(--muted); font-size: 12px; }
 
 @media (max-width: 900px) {
-  .nav-links { display: none; }
+  .nav-links { display: none; position: absolute; top: calc(100% - 6px); right: 14px; left: 14px; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: #0b192c; }
+  .nav-links.is-open { display: flex; }
+  .nav-links a { padding: 13px 0; }
+  .nav-cta { margin-left: auto; }
+  .menu-btn { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; }
   .facts-grid { grid-template-columns: 1fr; }
   .capability-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-box { grid-template-columns: 1fr; gap: 28px; }
@@ -231,10 +238,11 @@ a { color: inherit; text-decoration: none; }
   .hero-content { padding: 48px 18px 10px; }
   .hero-content h1 { font-size: clamp(34px, 10vw, 47px); }
   .hero-content p { font-size: 12px; }
-  .carousel-heading { width: calc(100% - 36px); margin-top: 28px; font-size: 9px; }
-  .carousel-track { gap: 10px; padding: 18px max(18px, calc((100% - 205px) / 2)); }
-  .c-card { flex-basis: 205px; height: 220px; padding: 16px; }
-  .c-title { font-size: 18px; }
+  .ring { margin-top: 24px; }
+  .ring-stage { --card-w: 190px; --card-h: 255px; --radius: 320px; perspective: 1100px; }
+  .ring-title { font-size: 18px; }
+  .hero-nav { gap: 8px; }
+  .hero-nav .brand span:last-child { max-width: 110px; line-height: 1.2; }
   .logo-row { justify-content: center; gap: 12px 17px; font-size: 9px; }
   .statement-section { padding: 62px 0 46px; }
   .statement-heading { font-size: 30px; }
