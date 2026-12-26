@@ -120,27 +120,29 @@ export default function App() {
             </div>
           </div>
 
-          {/* Curved Horizontal Card Carousel */}
-          <div className="carousel-track">
-            {CAROUSEL_CARDS.map((card, i) => (
-              <div
-                key={i}
-                className={`c-card ${card.tilt} ${
-                  card.type === "light"
-                    ? "c-light"
-                    : card.type === "dark"
-                    ? "c-dark"
-                    : card.type === "gold"
-                    ? "c-gold"
-                    : "c-photo"
-                }`}
-                style={{ ...(card.img ? { backgroundImage: `url(${card.img})` } : {}), transform: `perspective(1000px) rotateY(${angle}deg) scale(${scale}) translateZ(${depth}px)`, zIndex: 10 - Math.abs(distance) }}
-              >
-                <span className="c-tag">{card.tag}</span>
-                {card.metric && <div className="c-metric">{card.metric}</div>}
-                <div className="c-title">{card.title}</div>
-              </div>
-            ))}
+          {/* 3D Coverflow Carousel */}
+          <div className="carousel-track" onScroll={handleCarouselScroll} aria-label="Industrial capabilities image carousel">
+            {CAROUSEL_CARDS.map((card, i) => {
+              const distance = i - activeCard;
+              const angle = Math.max(-38, Math.min(38, distance * -15));
+              const scale = Math.max(0.78, 1 - Math.abs(distance) * 0.075);
+              const depth = Math.max(-110, 35 - Math.abs(distance) * 42);
+              return (
+                <div
+                  key={i}
+                  className={`c-card ${card.tilt} ${card.type === "photo" ? "c-photo" : ""}`}
+                  style={{
+                    backgroundImage: card.img ? `url(${card.img})` : undefined,
+                    transform: `perspective(1000px) rotateY(${angle}deg) scale(${scale}) translateZ(${depth}px)`,
+                    zIndex: 10 - Math.abs(distance)
+                  }}
+                >
+                  <span className="c-tag">{card.tag}</span>
+                  {card.metric && <div className="c-metric">{card.metric}</div>}
+                  <div className="c-title">{card.title}</div>
+                </div>
+              );
+            })}
           </div>
 
           <div className="hero-footnote">
