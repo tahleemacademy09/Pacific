@@ -2,13 +2,15 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 
 const AUTOPLAY_MS = 3800;
 const DRAG_DEG_PER_PX = 0.28;
+// Shape of the ring. 0 = completely flat, 1 = a true circle.
+const TILT = 0.3;   // how much side cards turn away
+const DEPTH = 0.45; // how far side cards sit back
 
 export default function RingCarousel({ items, onOpen }) {
   const count = items.length;
   const step = 360 / count;
 
   const stageRef = useRef(null);
-  const ringRef = useRef(null);
   const cardRefs = useRef([]);
   const angle = useRef(0);       // current rotation in degrees
   const target = useRef(0);      // rotation we are easing towards
@@ -22,14 +24,21 @@ export default function RingCarousel({ items, onOpen }) {
 
   // Paint directly to the DOM so React does not re-render on every frame.
   const paint = useCallback(() => {
-    if (ringRef.current) {
-      ringRef.current.style.transform =
-        `translateZ(calc(var(--radius) * -1)) rotateX(-5deg) rotateY(${angle.current}deg)`;
-    }
     cardRefs.current.forEach((card, i) => {
       if (!card) return;
-      const facing = Math.cos(((i * step + angle.current) * Math.PI) / 180); // 1 front, -1 back
-      card.style.setProperty("--shade", (((1 - facing) / 2) * 0.72).toFixed(3));
+      // Position of this card on the ring, from -180 to 180 (0 = front).
+      const turn = ((((i * step + angle.current) % 360) + 540) % 360) - 180;
+      const radians = (turn * Math.PI) / 180;
+      const away = Math.abs(turn);
+      card.style.transform =
+        `translateX(calc(var(--radius) * ${Math.sin(radians).toFixed(4)})) ` +
+        `translateZ(calc(var(--radius) * ${((Math.cos(radians) - 1) * DEPTH).toFixed(4)})) ` +
+        `rotateY(${(turn * TILT).toFixed(2)}deg)`;
+      card.style.setProperty("--shade", Math.min(0.62, away / 190).toFixed(3));
+      // Cards fade out as they travel round the back.
+      const opacity = Math.max(0, Math.min(1, (145 - away) / 45));
+      card.style.opacity = opacity.toFixed(3);
+      card.style.visibility = opacity ? "visible" : "hidden";
     });
     const index = ((Math.round(-angle.current / step) % count) + count) % count;
     setActive((current) => (current === index ? current : index));
@@ -152,9 +161,9 @@ export default function RingCarousel({ items, onOpen }) {
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
       >
-        <div ref={ringRef} className="ring-spin">
+        <div className="ring-spin">
           {items.map((item, i) => (
-            <div key={item.id} ref={(el) => { cardRefs.current[i] = el; }} className="ring-card" style={{ "--turn": `${i * step}deg` }}>
+            <div key={item.id} ref={(el) => { cardRefs.current[i] = el; }} className="ring-card">
               <button
                 className="ring-face ring-front"
                 style={{ backgroundImage: `linear-gradient(180deg, rgba(7,17,31,.15), rgba(7,17,31,.92)), url(${item.image})` }}
@@ -166,7 +175,6 @@ export default function RingCarousel({ items, onOpen }) {
                 <span className="ring-title">{item.title}</span>
                 <span className="ring-more">Explore capability ↗</span>
               </button>
-              <div className="ring-face ring-back" aria-hidden="true"><span className="brand-mark">PI</span></div>
             </div>
           ))}
         </div>
