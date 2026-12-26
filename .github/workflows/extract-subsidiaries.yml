@@ -1,0 +1,51 @@
+name: Extract Pacific subsidiary websites
+on:
+  push:
+    paths:
+      - ".github/workflows/extract-subsidiaries.yml"
+      - "Pacific_Industrial_Complex_Limited_Modern_Website.zip"
+      - "Pacific_Industrial_Parks_Ltd_Official_Website.zip"
+permissions:
+  contents: write
+jobs:
+  extract-and-install:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and extract both websites
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s Pacific_Industrial_Complex_Limited_Modern_Website.zip
+          test -s Pacific_Industrial_Parks_Ltd_Official_Website.zip
+          unzip -tq Pacific_Industrial_Complex_Limited_Modern_Website.zip
+          unzip -tq Pacific_Industrial_Parks_Ltd_Official_Website.zip
+          rm -rf /tmp/picl /tmp/pipl PICL_VITE PIPL_VITE
+          mkdir -p /tmp/picl /tmp/pipl PICL_VITE PIPL_VITE
+          unzip -q Pacific_Industrial_Complex_Limited_Modern_Website.zip -d /tmp/picl
+          unzip -q Pacific_Industrial_Parks_Ltd_Official_Website.zip -d /tmp/pipl
+          picl_root="$(find /tmp/picl -name package.json -printf '%h\n' | head -n 1)"
+          pipl_root="$(find /tmp/pipl -name package.json -printf '%h\n' | head -n 1)"
+          if [ -z "$picl_root" ]; then picl_root="$(find /tmp/picl -mindepth 1 -maxdepth 1 -type d | head -n 1)"; fi
+          if [ -z "$pipl_root" ]; then pipl_root="$(find /tmp/pipl -mindepth 1 -maxdepth 1 -type d | head -n 1)"; fi
+          if [ -z "$picl_root" ]; then picl_root=/tmp/picl; fi
+          if [ -z "$pipl_root" ]; then pipl_root=/tmp/pipl; fi
+          cp -a "$picl_root"/. PICL_VITE/
+          cp -a "$pipl_root"/. PIPL_VITE/
+          test -f PICL_VITE/package.json
+          test -f PIPL_VITE/package.json
+          echo "PICL project files:"; find PICL_VITE -maxdepth 2 -type f | sort | head -80
+          echo "PIPL project files:"; find PIPL_VITE -maxdepth 2 -type f | sort | head -80
+      - name: Commit extracted sites and remove archive uploads
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f Pacific_Industrial_Complex_Limited_Modern_Website.zip Pacific_Industrial_Parks_Ltd_Official_Website.zip
+          git add -A
+          git commit -m "Install Pacific Industrial Complex and Parks websites"
+          git push origin main
