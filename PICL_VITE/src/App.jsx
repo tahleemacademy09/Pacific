@@ -5,7 +5,7 @@ import RingCarousel from "./RingCarousel.jsx";
 // WhatsApp: digits only with country code, e.g. "2348012345678".
 const CONTACT = { email: "", whatsapp: "" };
 
-const NAV = [["Home", "#top"], ["About", "#about"], ["Capabilities", "#capabilities"], ["Contact", "#contact"]];
+const NAV = [["Home", "#top"], ["About", "#about"], ["Services", "#capabilities"], ["Contact", "#contact"]];
 
 const CAPABILITIES = [
   {
@@ -252,7 +252,7 @@ export default function App() {
           <header className="hero-nav">
             <a href="#top" className="brand"><span className="brand-mark">PI</span><span>Pacific Industrial Complex</span></a>
             <nav id="site-menu" className={`nav-links${menuOpen ? " is-open" : ""}`}>{NAV.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
-            <a href="#contact" className="pill-btn pill-gold nav-cta">Partner With Us</a>
+            <a href="#contact" className="pill-btn pill-gold nav-cta">Enquire</a>
             <button type="button" className="menu-btn" aria-label="Menu" aria-controls="site-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? "✕" : "☰"}</button>
           </header>
           <div id="top" className="hero-content">
