@@ -200,7 +200,7 @@ export default function App() {
     return (
       <div className="detail-page">
         <header className="detail-nav">
-          <button className="brand brand-button" onClick={goHome}><span className="brand-mark">PI</span><span>Pacific Industrial Complex</span></button>
+          <button className="brand brand-button" onClick={goHome} aria-label="Pacific Industrial Complex home"><img className="brand-logo" src="/complex-logo.svg" alt="Pacific Industrial Complex Limited" /></button>
           <button className="back-link" onClick={goHome}>← Back to overview</button>
         </header>
         <section className="detail-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(7,17,31,.92), rgba(7,17,31,.35)), url(${selected.image})` }}>
@@ -250,7 +250,7 @@ export default function App() {
         <div className="hero-shell">
           <div className="hero-bg-photo" />
           <header className="hero-nav">
-            <a href="#top" className="brand"><span className="brand-mark">PI</span><span>Pacific Industrial Complex</span></a>
+            <a href="#top" className="brand" aria-label="Pacific Industrial Complex home"><img className="brand-logo" src="/complex-logo.svg" alt="Pacific Industrial Complex Limited" /></a>
             <nav id="site-menu" className={`nav-links${menuOpen ? " is-open" : ""}`}>{NAV.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
             <a href="#contact" className="pill-btn pill-gold nav-cta">Enquire</a>
             <button type="button" className="menu-btn" aria-label="Menu" aria-controls="site-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? "✕" : "☰"}</button>
@@ -301,7 +301,7 @@ export default function App() {
 
 function Footer() {
   return <footer className="footer"><div className="container footer-grid">
-    <div className="footer-brand"><span className="brand-mark">PI</span><strong>Pacific Industrial Complex Limited</strong><p>Industrial infrastructure, engineering and supporting services.</p></div>
+    <div className="footer-brand"><img className="footer-logo" src="/complex-logo.svg" alt="Pacific Industrial Complex Limited" /><p>Industrial infrastructure, engineering and supporting services.</p></div>
     <div><h4>Explore</h4><a href="/#about">About the company</a><a href="/#capabilities">Our capabilities</a><a href="/#contact">Contact</a></div>
     <div><h4>Business scope</h4><a href="/?capability=industrial-estates">Industrial estates</a><a href="/?capability=oil-gas">Oil & gas support</a><a href="/?capability=engineering">Engineering & EPC</a><a href="/?capability=marine">Marine logistics</a></div>
     <div><h4>More capabilities</h4><a href="/?capability=agriculture">Agriculture & food</a><a href="/?capability=manufacturing">Manufacturing</a><a href="/?capability=logistics">Warehousing & logistics</a><a href="/?capability=power-water">Power & environment</a></div>
