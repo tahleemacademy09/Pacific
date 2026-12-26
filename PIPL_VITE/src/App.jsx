@@ -84,7 +84,7 @@ export default function App() {
       <header className="site-header">
         <div className="container header-inner">
           <a href="#home" className="brand" aria-label="Pacific Industrial Parks home">
-            <img className="brand-logo" src="/IMG-20261226-WA0005(1).jpg" alt="Pacific Industrial Parks" />
+            <img className="brand-logo" src="https://cdn.jsdelivr.net/gh/tahleemacademy09/Pacific@main/IMG-20261226-WA0005(1).jpg" alt="Pacific Industrial Parks" />
           </a>
 
           <nav className={`nav ${menuOpen ? "open" : ""}`}>
