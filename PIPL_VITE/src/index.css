@@ -106,6 +106,8 @@ button, input, select, textarea { font-family: inherit; }
   color: #fff;
 }
 .btn-gold:hover { background: var(--gold-hover); }
+.btn-blue { background: var(--navy-2); color: #fff; }
+.btn-blue:hover { background: var(--navy); color: #fff; }
 .btn-white {
   background: #fff;
   color: var(--navy);
