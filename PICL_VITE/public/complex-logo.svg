@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 393" role="img" aria-label="Pacific Industrial Complex Limited">
-<rect width="1536" height="393" fill="#fff"/>
+
 <circle cx="196" cy="194" r="183" fill="none" stroke="#0b1c59" stroke-width="9"/>
 <g stroke="#0b1c59" stroke-width="7">
-<path d="M80 258V183l48-36v111z" fill="#9cbd00"/><path d="M143 252V30l66 12v210z" fill="#fff"/><path d="M222 252V97l62 14v141z" fill="#fff"/>
+<path d="M80 258V183l48-36v111z" fill="#9cbd00"/><path d="M143 252V30l66 12v210z" fill="none"/><path d="M222 252V97l62 14v141z" fill="none"/>
 <path d="M158 47v191M177 50v188M196 54v184M238 117v126M257 122v121" fill="none" stroke-width="8"/>
 <path d="M15 320l179-117 184 117-65 0-119-77-116 77z" fill="#9cbd00"/>
 </g>
