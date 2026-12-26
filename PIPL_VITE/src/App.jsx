@@ -83,12 +83,8 @@ export default function App() {
       {/* Header */}
       <header className="site-header">
         <div className="container header-inner">
-          <a href="#home" className="brand">
-            <div className="brand-mark">PI</div>
-            <div className="brand-text">
-              <span>PACIFIC</span>
-              <small>Industrial Parks Ltd</small>
-            </div>
+          <a href="#home" className="brand" aria-label="Pacific Industrial Parks home">
+            <img className="brand-logo" src="/parks-logo.svg" alt="Pacific Industrial Parks" />
           </a>
 
           <nav className={`nav ${menuOpen ? "open" : ""}`}>
