@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 const AUTOPLAY_MS = 3800;
-const DRAG_DEG_PER_PX = 0.28;
-// Shape of the ring. 0 = completely flat, 1 = a true circle.
-const TILT = 0.3;   // how much side cards turn away
-const DEPTH = 0.45; // how far side cards sit back
+// Cards sit side by side across the full width and only curve near the screen edges.
+const GAP = 18;            // space between cards, px
+const CURVE_START = 0.45;  // 0 = curve from the centre, 1 = only at the very edge
+const CURVE_ANGLE = 48;    // how far the edge cards turn, degrees
+const CURVE_DEPTH = 160;   // how far the edge cards sit back, px
 
 export default function RingCarousel({ items, onOpen }) {
   const count = items.length;
@@ -22,21 +23,27 @@ export default function RingCarousel({ items, onOpen }) {
   const frame = useRef(0);
   const [active, setActive] = useState(0);
 
+  // Degrees of rotation per pixel dragged, so the cards follow the finger.
+  const dragRatio = () => step / ((cardRefs.current[0]?.offsetWidth || 230) + GAP);
+
   // Paint directly to the DOM so React does not re-render on every frame.
   const paint = useCallback(() => {
+    const half = (stageRef.current?.clientWidth || 1) / 2;
+    const spacing = (cardRefs.current[0]?.offsetWidth || 230) + GAP;
     cardRefs.current.forEach((card, i) => {
       if (!card) return;
-      // Position of this card on the ring, from -180 to 180 (0 = front).
+      // How many places this card is from the front, wrapped so the loop never ends.
       const turn = ((((i * step + angle.current) % 360) + 540) % 360) - 180;
-      const radians = (turn * Math.PI) / 180;
-      const away = Math.abs(turn);
+      const place = turn / step;
+      const x = place * spacing;
+      const t = Math.max(0, Math.min(1, (Math.abs(x) / half - CURVE_START) / (1.1 - CURVE_START)));
+      const curve = t * t * (3 - 2 * t); // smooth start and finish
       card.style.transform =
-        `translateX(calc(var(--radius) * ${Math.sin(radians).toFixed(4)})) ` +
-        `translateZ(calc(var(--radius) * ${((Math.cos(radians) - 1) * DEPTH).toFixed(4)})) ` +
-        `rotateY(${(turn * TILT).toFixed(2)}deg)`;
-      card.style.setProperty("--shade", Math.min(0.62, away / 190).toFixed(3));
-      // Cards fade out as they travel round the back.
-      const opacity = Math.max(0, Math.min(1, (145 - away) / 45));
+        `translateX(${x.toFixed(1)}px) translateZ(${(-curve * CURVE_DEPTH).toFixed(1)}px) ` +
+        `rotateY(${(Math.sign(x) * curve * CURVE_ANGLE).toFixed(2)}deg)`;
+      card.style.setProperty("--shade", (curve * 0.45).toFixed(3));
+      // Fade only at the point where a card jumps from one end of the loop to the other.
+      const opacity = Math.max(0, Math.min(1, (count / 2 - Math.abs(place)) * 2));
       card.style.opacity = opacity.toFixed(3);
       card.style.visibility = opacity ? "visible" : "hidden";
     });
@@ -80,12 +87,15 @@ export default function RingCarousel({ items, onOpen }) {
     paint();
     const observer = new IntersectionObserver(([entry]) => { visible.current = entry.isIntersecting; });
     observer.observe(stageRef.current);
+    const resize = new ResizeObserver(paint);
+    resize.observe(stageRef.current);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = reduced ? null : setInterval(() => {
       if (!paused.current && !drag.current && visible.current && !document.hidden) rotateBy(1);
     }, AUTOPLAY_MS);
     return () => {
       observer.disconnect();
+      resize.disconnect();
       clearInterval(timer);
       cancelAnimationFrame(frame.current);
     };
@@ -110,10 +120,10 @@ export default function RingCarousel({ items, onOpen }) {
       stageRef.current.classList.add("is-dragging");
     }
     const now = performance.now();
-    d.velocity = ((event.clientX - d.lastX) * DRAG_DEG_PER_PX) / Math.max(8, now - lastMove.current);
+    d.velocity = ((event.clientX - d.lastX) * dragRatio()) / Math.max(8, now - lastMove.current);
     d.lastX = event.clientX;
     lastMove.current = now;
-    angle.current = target.current = d.start + dx * DRAG_DEG_PER_PX;
+    angle.current = target.current = d.start + dx * dragRatio();
     paint();
   };
 
