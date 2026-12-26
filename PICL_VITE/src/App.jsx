@@ -55,7 +55,7 @@ export default function App() {
     message: ""
   });
   const [sent, setSent] = useState(false);
-  const [activeCard, setActiveCard] = useState(2);
+  const [activeCard, setActiveCard] = useState(0);
 
   const handleCarouselScroll = (event) => {
     const track = event.currentTarget;
