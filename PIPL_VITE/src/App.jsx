@@ -92,7 +92,7 @@ export default function App() {
             <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
             <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
             <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-            <a href="#contact" className="btn btn-gold" onClick={() => setMenuOpen(false)}>Enquire</a>
+            <a href="#contact" className="btn btn-blue" onClick={() => setMenuOpen(false)}>Enquire</a>
           </nav>
 
           <button className="mobile-toggle" onClick={() => setMenuOpen(!menuOpen)}>
@@ -111,7 +111,7 @@ export default function App() {
             processing, logistics and enterprise development.
           </p>
           <div className="hero-actions">
-            <a href="#facilities" className="btn btn-gold">Explore Our Facilities</a>
+            <a href="#facilities" className="btn btn-blue">Explore Our Facilities</a>
             <a href="#contact" className="btn btn-white">Partner With Us</a>
           </div>
 
