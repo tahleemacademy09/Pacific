@@ -171,33 +171,39 @@ button, input, select, textarea { font-family: inherit; }
   position: relative;
   z-index: 5;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 1rem;
   margin-top: 2.75rem;
-  padding: 0.5rem 1rem;
+  padding: 1rem max(1rem, calc((100% - 190px) / 2));
   overflow-x: auto;
+  overflow-y: visible;
   scrollbar-width: none;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 .carousel-track::-webkit-scrollbar { display: none; }
 .c-card {
   flex: 0 0 190px;
   height: 190px;
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 1.1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
-  transition: transform 0.25s ease;
+  transition: transform 0.38s cubic-bezier(0.2, 0.75, 0.25, 1), filter 0.38s ease;
+  transform-style: preserve-3d;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  will-change: transform;
 }
-.c-card:hover { transform: translateY(-6px) scale(1.02); }
-.c-card.tilt-l2 { transform: perspective(700px) rotateY(14deg) scale(0.92); }
-.c-card.tilt-l1 { transform: perspective(700px) rotateY(8deg) scale(0.96); }
-.c-card.tilt-c  { transform: scale(1.03); }
-.c-card.tilt-r1 { transform: perspective(700px) rotateY(-8deg) scale(0.96); }
-.c-card.tilt-r2 { transform: perspective(700px) rotateY(-14deg) scale(0.92); }
+.c-card:hover { filter: brightness(1.08); }
 
 .c-light {
   background: #FFFFFF;
@@ -421,5 +427,5 @@ button, input, select, textarea { font-family: inherit; }
 @media (max-width: 960px) {
   .nav-links { display: none; }
   .bento-grid, .contact-box { grid-template-columns: 1fr; }
-  .c-card.tilt-l2, .c-card.tilt-l1, .c-card.tilt-r1, .c-card.tilt-r2 { transform: none; }
+  .carousel-track { padding-inline: max(1rem, calc((100% - 160px) / 2)); gap: 0.75rem; }\n  .c-card { flex-basis: 160px; height: 170px; }
 }
