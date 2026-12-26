@@ -27,7 +27,7 @@ const CAROUSEL_CARDS = [
     tilt: "tilt-r1",
     tag: "Energy Infrastructure",
     title: "Captive & Renewable Energy Systems",
-    img: "https://images.unsplash.com/photo-1473341304170-971dice?auto=format&fit=crop&w=800&q=85"
+    img: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=85"
   },
   {
     type: "photo",
