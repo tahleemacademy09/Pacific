@@ -94,13 +94,9 @@ export default function App() {
           <nav className={`nav ${menuOpen ? "open" : ""}`}>
             <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
             <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-            <a href="#development" onClick={() => setMenuOpen(false)}>Industrial Parks</a>
-            <a href="#facilities" onClick={() => setMenuOpen(false)}>Facilities</a>
-            <a href="#agro" onClick={() => setMenuOpen(false)}>Agro-Allied</a>
             <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
-            <a href="#investment" onClick={() => setMenuOpen(false)}>Investment</a>
             <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-            <a href="#contact" className="btn btn-gold" onClick={() => setMenuOpen(false)}>Partner With Us</a>
+            <a href="#contact" className="btn btn-gold" onClick={() => setMenuOpen(false)}>Enquire</a>
           </nav>
 
           <button className="mobile-toggle" onClick={() => setMenuOpen(!menuOpen)}>
