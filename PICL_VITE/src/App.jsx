@@ -2,39 +2,39 @@ import React, { useState } from "react";
 
 const CAROUSEL_CARDS = [
   {
-    type: "light",
+    type: "photo",
     tilt: "tilt-l2",
-    tag: "Clause A",
-    metric: "Parks",
-    title: "Industrial Estates & Factory Units"
+    tag: "Industrial Development",
+    title: "Industrial Estates & Factory Units",
+    img: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=800&q=85"
   },
   {
     type: "photo",
     tilt: "tilt-l1",
     tag: "Clause B / U",
     title: "Petroleum, Tank Farms & Support",
-    img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80"
+    img: "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=85"
   },
   {
-    type: "dark",
+    type: "photo",
     tilt: "tilt-c",
-    tag: "Clause I",
-    metric: "EPC",
-    title: "Engineering, Procurement & Maintenance"
+    tag: "Engineering",
+    title: "Engineering, Procurement & Maintenance",
+    img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=85"
   },
   {
-    type: "gold",
+    type: "photo",
     tilt: "tilt-r1",
-    tag: "Clause O",
-    metric: "Power",
-    title: "Captive & Renewable Energy Systems"
+    tag: "Energy Infrastructure",
+    title: "Captive & Renewable Energy Systems",
+    img: "https://images.unsplash.com/photo-1473341304170-971dice?auto=format&fit=crop&w=800&q=85"
   },
   {
-    type: "light",
+    type: "photo",
     tilt: "tilt-r2",
-    tag: "Clause Y / AA",
-    metric: "Marine",
-    title: "Offshore Vessels, Jetties & Shore Bases"
+    tag: "Marine Logistics",
+    title: "Offshore Vessels, Jetties & Shore Bases",
+    img: "https://images.unsplash.com/photo-1578575437130-52790d9d4a94?auto=format&fit=crop&w=800&q=85"
   }
 ];
 
