@@ -1,0 +1,45 @@
+name: Install Pacific Industrial homepage
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/install-homepage.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Extract homepage and replace old site files
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="pacific-industrial-website-v2 (2).zip"
+          test -f "$archive"
+          mkdir -p /tmp/pacific-site
+          unzip -q "$archive" -d /tmp/pacific-site
+          test -s /tmp/pacific-site/index.html
+          test -s /tmp/pacific-site/README.md
+          test "$(find /tmp/pacific-site -type f | wc -l)" -eq 2
+
+          cp /tmp/pacific-site/index.html ./index.html
+          cp /tmp/pacific-site/README.md ./README.md
+
+          git ls-files -z | xargs -0 -r git rm -f
+          cp /tmp/pacific-site/index.html ./index.html
+          cp /tmp/pacific-site/README.md ./README.md
+          git add index.html README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Replace site with Pacific Industrial homepage"
+          git push origin HEAD:main
