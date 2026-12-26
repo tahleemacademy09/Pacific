@@ -229,7 +229,7 @@ export default function App() {
             </div>
             <img
               className="agro-img"
-              src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80"
+              src="https://rockwellautomation.scene7.com/is/image/rockwellautomation/industrial-grain-processing-facility-in-a-green-GET-2196856706.5120.jpg"
               alt="Agro-industrial development capability"
               loading="lazy"
             />
