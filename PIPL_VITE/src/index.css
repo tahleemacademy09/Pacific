@@ -131,8 +131,8 @@ button, input, select, textarea { font-family: inherit; }
 /* Hero */
 .hero {
   background:
-    linear-gradient(100deg, rgba(11, 25, 44, 0.96) 0%, rgba(11, 25, 44, 0.88) 46%, rgba(11, 25, 44, 0.35) 100%),
-    url("https://raw.githubusercontent.com/tahleemacademy09/Pacific/main/1798307353334.jpg") center/cover no-repeat;
+    linear-gradient(100deg, rgba(11, 25, 44, 0.76) 0%, rgba(11, 25, 44, 0.48) 46%, rgba(11, 25, 44, 0.12) 100%),
+    url("https://cdn.jsdelivr.net/gh/tahleemacademy09/Pacific@main/1798307353334.jpg") center/cover no-repeat;
   color: #fff;
   padding: 5.5rem 0 3.5rem;
 }
