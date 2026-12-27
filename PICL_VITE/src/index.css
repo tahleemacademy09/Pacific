@@ -307,3 +307,17 @@ section[id] { scroll-margin-top: 16px; }
   .hero-shell { padding-top: 78px; }
   .hero-nav .brand-logo, .detail-nav .brand-logo { width: 150px; max-width: 39vw; max-height: 40px; }
 }
+
+
+/* Match the header logo exactly to the footer's unboxed logo treatment. */
+.hero-nav .brand, .detail-nav .brand {
+  padding: 0; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.hero-nav .brand-logo, .detail-nav .brand-logo {
+  display: block; width: 250px; max-width: 100%; height: auto;
+  max-height: none; margin: 0; object-fit: contain; mix-blend-mode: normal;
+}
+@media (max-width: 600px) {
+  .hero-nav .brand-logo, .detail-nav .brand-logo { width: 210px; max-width: 100%; }
+}
