@@ -49,8 +49,8 @@ a { color: inherit; text-decoration: none; }
 .hero-nav {
   position: fixed;
   top: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  transform: none;
   z-index: 100;
   background: rgba(7,17,31,.96);
   backdrop-filter: blur(12px);
@@ -59,9 +59,9 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  width: min(1280px, 100%);
-  margin: auto;
-  padding: 22px 34px;
+  width: 100%;
+  margin: 0;
+  padding: 22px clamp(14px, 2.5vw, 34px);
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; color: #fff; font-weight: 800; letter-spacing: -.025em; }
 .brand-logo { display: block; width: 220px; max-width: 46vw; height: auto; }
