@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
-const AUTOPLAY_MS = 3800;
+const AUTOPLAY_MS = 5200;
 // Cards sit side by side across the full width and only curve near the screen edges.
 const GAP = 18;            // space between cards, px
 const CURVE_START = 0.45;  // 0 = curve from the centre, 1 = only at the very edge
@@ -64,7 +64,7 @@ export default function RingCarousel({ items, onOpen }) {
         paint();
         return;
       }
-      angle.current += gap * (1 - Math.exp(-dt / 140));
+      angle.current += gap * (1 - Math.exp(-dt / 620));
       paint();
       frame.current = requestAnimationFrame(tick);
     };
@@ -133,9 +133,8 @@ export default function RingCarousel({ items, onOpen }) {
     drag.current = null;
     stageRef.current.classList.remove("is-dragging");
     justDragged.current = d.moved;
-    // A quick flick carries on spinning, then settles on the nearest card.
-    const flick = performance.now() - lastMove.current < 100 ? d.velocity * 220 : 0;
-    target.current = Math.round((angle.current + Math.max(-180, Math.min(180, flick))) / step) * step;
+    // Settle on exactly one card position; do not add momentum or spin past cards.
+    target.current = Math.round(angle.current / step) * step;
     animate();
   };
 
@@ -196,7 +195,7 @@ export default function RingCarousel({ items, onOpen }) {
         <span aria-live="off">{String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
         <button type="button" aria-label="Next capability" onClick={() => rotateBy(1)}>→</button>
       </div>
-      <p className="ring-hint">Drag or swipe to spin</p>
+      <p className="ring-hint">Swipe to move between capabilities</p>
     </section>
   );
 }
